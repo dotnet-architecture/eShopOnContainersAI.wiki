@@ -7,45 +7,42 @@ The catalog recommendation itself is an [Azure Machined Learning](https://azure.
 
 Pre-requisites:
 
- * Azure login : If you don't have an account already on Azure, you can opt in for [free account](https://azure.microsoft.com/en-us/free/) and get free dollars to spent on services.
- * Machine Learning workspace: Once you have a valid azure account, you will need to create a Machine Learning Studio workspace ([instructions here](https://docs.microsoft.com/en-us/azure/machine-learning/studio/create-workspace))
+ * Azure login : If you don't have an account already on Azure, you can opt in for [free account](https://azure.microsoft.com/en-us/free/) and get free dollars to spent on services
+ * Machine Learning workspace: Once you have a valid Azure account, you will need to [create a Machine Learning Studio workspace](https://docs.microsoft.com/en-us/azure/machine-learning/studio/create-workspace) 
 
 After setting up your account and workspace, you will download the pre-build catalog recommender into your workspace. The model is available at [Catalog Recommendation model](https://gallery.cortanaintelligence.com/Experiment/Catalog-Recommendation) available at the [Cortana Gallery](https://gallery.cortanaintelligence.com/). 
 
-![Cortana Gallery - Catalog Recommendation](/img/AI/gallery-catalog-recommendation.png)
+![Cortana Gallery - Catalog Recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/gallery-catalog-recommendation.png)
 
-In the former page, you click on 'Open in Studio' button, and after, you will select in which workspace you want to use it.
+In the former page, you click on 'Open in Studio' button. When you are back in the Machine Learning Studio, you will be prompted to select the region / workspace you want to use.
 
-![Machine Learning Studio - Catalog Recommendation workspace](/img/AI/studio-recom-workspace.png)
+![Machine Learning Studio - Catalog Recommendation workspace](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-workspace.png)
 
-After few seconds, you will see the Catalog Recommendation experiment. 
+After few seconds, you will see the Catalog Recommendation experiment. At the bottom of the screen, there is a menu containing action related to the experiment. You will click on the 'Run' button, and the model will be executed in Studio. When the execution finishes, if there is no error, you will be able to produce the predictive experiment, clicking on 'SetUp Web Service' > 'Predictive Web Service'.
 
-![Machine Learning Studio - Catalog Recommendation experiment](/img/AI/studio-recom-model.png)
+![Machine Learning Studio - Create Predictive Experiment](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-predic.png)
 
-You will click on the 'Run' button, and the model will be executed in Studio. After some seconds, the model will finish executing, and then you will be able to produce the predictive experiment, clicking on 'SetUp Web Service' > 'Predictive Web Service'.
+A new tab is created, next to the Training Experiment, it appears a new Predictive experiment. In the new tab, you need to click on 'Run' to execute the predictive experiment, and check everything is fine. After the execution finishes, you will be able to click on 'Deploy as Web Service' > 'Deploy Web Service [New] Preview'.
 
-![Machine Learning Studio - Create Predictive Experiment](/img/AI/studio-recom-predic.png)
+![Machine Learning Studio - Web Services deployment](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-webservice.png)
 
-There you need to click on 'Run' to execute the predictive model and check everything is fine. After the execution finishes, you will be able to click on 'Deploy as Web Service' > 'Deploy Web Service [New] Preview'.
+After this screen, you might get another screen where you select the deployment storage account and price plan. Clicking on 'Deploy' will deploy the webservice on Azure. 
+In the next screen, select 'Consume' at the menu in the top of the page.
 
-![Machine Learning Studio - Web Services deployment](/img/AI/studio-recom-webservice.png)
+![Machine Learning Studio - Web Services / Consume](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-consume.png)
 
-After this screen, you might get another screen where you select the deployment storage account and price plan. Clicking on 'Deploy' will deploy the webservice on Azure, and after some seconds, you will get the Azure Machine Learning Web Services page. In the menu in the top, select Consume.
+From this page, you need the following configuration data: the (Secondary) Key and the Request-Response Uri. 
 
-![Machine Learning Studio - Web Services / Consume](/img/AI/studio-recom-consume.png)
-
-From this screen, you need the following configuration data: the (Secondary) Key and the Request-Response Uri. 
-
-In the top menu, you can select the Test menu, test the deployed catalog recommendation web service. 
+In the top menu, you can select the Test menu, and test the deployed catalog recommendation web service. 
 
 ## Update solution
 
-You have two options to configure the solution. If you always execute the solution via Visual Studio, in the project properties of the project Catalog.API, down the Debug tab, you need to introduce following environment variables:
+You have two options to configure the solution. If you execute the application using Visual Studio, in the project properties of the project Catalog.API, down the Debug tab, you need to introduce following environment variables:
 
  * ESHOPAI_AML_RECOM_KEY : recommendation service key
  * ESHOPAI_AML_RECOM_URI : recommendation service request/response uri
 
-![Visual Studio - Catalog Environment variables](/img/AI/vs-recom-env.png)
+![Visual Studio - Catalog Environment variables](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/vs-recom-env.png)
 
 The second option, if you launch the application via console command or client tools, then you need to add the configuration variables by hand in your environment.
 
@@ -57,7 +54,7 @@ When you are using the experiment from the Cortana Gallery, you are using as wel
  * eShopContainersAI - catalog : product catalog data
  * eShopContainersAI - rankings : user-product ranking based on order items records
 
-![Machine Learning Studio - Catalog Recommendation datasets](/img/AI/studio-recom-datasets.png)
+![Machine Learning Studio - Catalog Recommendation datasets](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-datasets.png)
 
 In case you need to train the model with your own dataset, you need to upload those three files to Azure Machine Learning. You can obtain those files using a microservices, which are accessible either via swagger UI or direct endpoint service:
 
@@ -65,16 +62,16 @@ In case you need to train the model with your own dataset, you need to upload th
  * [catalog dump](http://localhost:5105/api/v1/AccountAI/Dump) or [catalog swagger](http://localhost:5101/swagger/#!/CatalogAI/ApiV1CatalogAIDumpGet): endpoint for producing catalog.csv file
  * [rankings dump](http://localhost:5102/api/v1/RankingsAI/Dump) or [ordering swagger](http://localhost:5102/swagger/#!/RankingsAI/ApiV1RankingsAIDumpGet): endpoint for producing rankings.csv file
 
-Once these files are downloaded into your local machine, then you can upload them into the Machine Learning Studio. In the workspace, select New > Dataset > From local file. 
+Once these files are downloaded into your local machine, then you can upload them into the Machine Learning Studio. In the workspace. Back at Studio, select New > Dataset > From local file from the bottom menu. 
 
-![Machine Learning Studio - Catalog Recommendation upload dataset](/img/AI/studio-recom-upload-dataset.png)
+![Machine Learning Studio - Catalog Recommendation upload dataset](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-upload-dataset.png)
 
-In the dialog box, you click on 'Choose file' and select the file from your local machine; you have to check 'This is a new version of an existing dataset', and from the dropdown, select the dataset to deprecate. 
+In the dialog box, you click on 'Choose file' and select the file from your local machine; you have to **check** 'This is a new version of an existing dataset', and from the dropdown, select the dataset to deprecate. 
 
-![Machine Learning Studio - Catalog Recommendation update dataset](/img/AI/studio-recom-update-dataset.png)
+![Machine Learning Studio - Catalog Recommendation update dataset](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-update-dataset.png)
 
-After uploading the file/s, you need to update the model. Open your experiment, and then from Saved Datasets > My Datasets, select tha dataset/s you want to update in the model, and drop it threre. 
+Next you need to update the model. Open the Catalog Recommendatio experiment, and then from Saved Datasets > My Datasets, select tha dataset/s you want to update in the model, and drop it in the canvas experiment. 
 
-![Machine Learning Studio - Catalog Recommendation update experiment](/img/AI/studio-recom-update-experiment.png)
+![Machine Learning Studio - Catalog Recommendation update experiment](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-update-experiment.png)
 
-After updating the dataset/s, you will need to proceed as stated in the Model Management section
+After updating the dataset/s in the canvas, you will need to proceed as stated in the Model Management section
