@@ -58,8 +58,8 @@ When you are using the experiment from the Cortana Gallery, you are using as wel
 
 In case you need to train the model with your own dataset, you need to upload those three files to Azure Machine Learning. You can obtain those files using a microservices, which are accessible either via swagger UI or direct endpoint service:
 
- * [users dump](http://localhost:5101/api/v1/CatalogAI/Dump) or [users swagger](http://localhost:5105/swagger/#!/AccountAI/ApiV1AccountAIDumpGet): endpoint for producing users.csv file
- * [catalog dump](http://localhost:5105/api/v1/AccountAI/Dump) or [catalog swagger](http://localhost:5101/swagger/#!/CatalogAI/ApiV1CatalogAIDumpGet): endpoint for producing catalog.csv file
+ * [users dump](http://localhost:5105/api/v1/AccountAI/Dump) or [users swagger](http://localhost:5105/swagger/#!/AccountAI/ApiV1AccountAIDumpGet): endpoint for producing users.csv file
+ * [catalog dump](http://localhost:5101/api/v1/CatalogAI/Dump) or [catalog swagger](http://localhost:5101/swagger/#!/CatalogAI/ApiV1CatalogAIDumpGet): endpoint for producing catalog.csv file
  * [rankings dump](http://localhost:5102/api/v1/RankingsAI/Dump) or [ordering swagger](http://localhost:5102/swagger/#!/RankingsAI/ApiV1RankingsAIDumpGet): endpoint for producing rankings.csv file
 
 Once these files are downloaded into your local machine, then you can upload them into the Machine Learning Studio. In the workspace. Back at Studio, select New > Dataset > From local file from the bottom menu. 
