@@ -35,24 +35,21 @@ From this page, you need the following configuration data: the (Secondary) Key a
 
 In the top menu, you can select the Test menu, and test the deployed catalog recommendation web service. 
 
-## Update solution
+## Environment variables
 
-You have two options to configure the solution. If you execute the application using Visual Studio, in the project properties of the project Catalog.API, down the Debug tab, you need to introduce following environment variables:
+You need to update the file `.env` which is located at the root folder solution (but is not visible in Visual Studio, you need to located using file explorer). There, you need to comment out and update the entries for the following environment variables:
 
  * ESHOPAI_AML_RECOM_KEY : recommendation service key
- * ESHOPAI_AML_RECOM_URI : recommendation service request/response uri
+ * ESHOPAI_AML_RECOM_URI : recommendation service request/response URI
 
-![Visual Studio - Catalog Environment variables](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/vs-recom-env.png)
-
-The second option, if you launch the application via console command or client tools, then you need to add the configuration variables by hand in your environment.
-
+The recommendation service key and the recommendation service URI are available from the Azure Machine Learning Studio, select the deployed web service from last step in previous section, and you will get a configuration page for the web service. Depending in the type of web service you deployed (either classic or new), you will get the API key and the request / response URI.
 
 ## Dataset update
 When you are using the experiment from the Cortana Gallery, you are using as well the original dataset. This dataset is composed by 3 files:
 
  * eShopContainersAI - users : users data
  * eShopContainersAI - catalog : product catalog data
- * eShopContainersAI - rankings : user-product ranking based on order items records
+ * eShopContainersAI - order items : order items data
 
 ![Machine Learning Studio - Catalog Recommendation datasets](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-datasets.png)
 
@@ -60,7 +57,7 @@ In case you need to train the model with your own dataset, you need to upload th
 
  * [users dump](http://localhost:5105/api/v1/AccountAI/Dump) or [users swagger](http://localhost:5105/swagger/#!/AccountAI/ApiV1AccountAIDumpGet): endpoint for producing users.csv file
  * [catalog dump](http://localhost:5101/api/v1/CatalogAI/Dump) or [catalog swagger](http://localhost:5101/swagger/#!/CatalogAI/ApiV1CatalogAIDumpGet): endpoint for producing catalog.csv file
- * [rankings dump](http://localhost:5102/api/v1/RankingsAI/Dump) or [ordering swagger](http://localhost:5102/swagger/#!/RankingsAI/ApiV1RankingsAIDumpGet): endpoint for producing rankings.csv file
+ * [rankings dump](http://localhost:5102/api/v1/OrderingAI/Dump) or [ordering swagger](http://localhost:5102/swagger/#!/OrderingAI/ApiV1OrderingAIDumpGet): endpoint for producing orderItems.csv file
 
 Once these files are downloaded into your local machine, then you can upload them into the Machine Learning Studio. In the workspace. Back at Studio, select New > Dataset > From local file from the bottom menu. 
 
@@ -74,4 +71,4 @@ Next you need to update the model. Open the Catalog Recommendatio experiment, an
 
 ![Machine Learning Studio - Catalog Recommendation update experiment](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/studio-recom-update-experiment.png)
 
-After updating the dataset/s in the canvas, you will need to proceed as stated in the Model Management section
+After updating the dataset/s in the canvas, you will need to proceed as stated in the Model Management section. Along the process, if you override current web service, the API key and request/response URI will remain the same.
