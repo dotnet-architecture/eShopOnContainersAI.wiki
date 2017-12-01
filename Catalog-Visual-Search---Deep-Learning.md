@@ -23,7 +23,13 @@ After installing CUDA Toolkit, you need also to install cuDNN drivers, which is 
 
 ## Workbench
 
-First, you need to open the project as a workbench experiment. The project is located at the workbench folder, so you should open
+First, you need to open the project as a workbench experiment. After installing AML Workbech, executed, log in using your Azure Experiments account, and then, in the main page, click on the `+` button, and then `Add Existing Folder as Project` as shown in the figure below:
+
+![image](https://user-images.githubusercontent.com/1222398/33492086-60be90ce-d6bc-11e7-8e16-1847042660d3.png)
+
+Then, in the right panel, browse to the eShopOnContainersAI local repository, and select the workbench folder. You can populate rest of the fields as you please, and finish clicking on the `Create` button.
+
+![image](https://user-images.githubusercontent.com/1222398/33492289-e57743c4-d6bc-11e7-969a-8b4e085d5a51.png)
 
 After creating the project, you need to install project packages. If this is your first time in Workbench, chances are your conda environment has not been initialised with needed packages. In order to install packages, we need to open the Powershell console, which will give us access to the conda management tool. Open the powershell terminal via Workbench menu File -> Open PowerShell.
 
@@ -33,19 +39,13 @@ conda info --envs
 ```
 You should have at least one environment, named root, and it should be the one active (there is a * next to the path)
 
-If you will use only CPU-bound tensorflow graphs, you should install these `conda_dependencies.yml` packages using following command:
+If you installed CUDA and cuDNN, and pretend to use GPU-bound tensorflow graphs, you should install `requirements.txt` using following command:
 
 ```powershell
-conda env update -f .\aml_config\conda_dependencies.yml
+pip install -r .\requirements.txt
 ```
 
-In the other case, if you installed CUDA and cuDNN, and pretend to use GPU-bound tensorflow graphs, you should install `conda_dependencies_gpu.yml` using following command:
-
-```powershell
-conda env update -f .\aml_config\conda_dependencies_gpu.yml
-```
-
-It's important this distinction, as both tensorflow (for CPU and GPU) can't be installed at the same time. If both of them are installed, instantiation of GPU works is uncertain.
+Sometimes there are some errors when trying to install those packages; in this case, close AML Workbench, and launch the command again.
 
 Once the packages have been updated, you should close the project in Workbench and open it up again, to make sure python environment has been loaded with all needed package dependencies. 
 
@@ -96,3 +96,24 @@ After successfully creating the docker container, the experiment job must be lau
 az ml experiment submit -c docker visualSearchTraining.py
 ```
 
+### Executing the docker-gpu context
+
+In case you want to execute in a GPU based docker, the best option is to execute it using an Azure Virtual Machine. There are several flavours of Virtual Machines available, but we recommend the [Data Science Virtual Machine for Linux (Ubuntu)](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/microsoft-ads.linux-data-science-vm-ubuntu) or the [Deep Learning Virtual Machine](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/microsoft-ads.dsvm-deep-learning). It's very important you select:
+* Linux operative system (usually Ubuntu is recommended, as in [Ubuntu-based DSVM for Linux](https://docs.microsoft.com/en-us/azure/machine-learning/machine-learning-data-science-dsvm-ubuntu-intro) )
+* HDD storage option (*not* SSD)
+* NC series is the basic option (in general, any virtual machine series with GPU capability)
+
+Once the virtual machine is created, you need the public IP address, user and password. Then, you should run following command:
+
+```powershell
+az ml computetarget attach --name myvm --address <public_IP> --username <user> --password <password> --type remotedocker
+```
+
+This will create a couple of files in the folder `aml_config`, named `myvm.compute` and `myvm.runconfig`. Of those files, you need to open the `myvm.compute`, and copy the lines starting by `address:` , `username:` and `password:`. These lines should overwrite related lines in `docker-gpu.compute` file.
+
+After this, you should prepare the image, and then, launch the experiment job, using the Workbench Powershell terminal.
+
+```powershell
+az ml experiment prepare -c docker-gpu
+az ml experiment submit -c docker-gpu visualSearchTraining.py
+```
