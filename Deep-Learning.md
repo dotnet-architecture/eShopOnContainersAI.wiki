@@ -47,5 +47,52 @@ conda env update -f .\aml_config\conda_dependencies_gpu.yml
 
 It's important this distinction, as both tensorflow (for CPU and GPU) can't be installed at the same time. If both of them are installed, instantiation of GPU works is uncertain.
 
+Once the packages have been updated, you should close the project in Workbench and open it up again, to make sure python environment has been loaded with all needed package dependencies. 
 
-## Tensorflow on Windows with GPU support
+Once loaded, you can open the Jupyter notebook, named visualSearchTraining. You should first, select the notebook from the left ribbon, then double click on the visualSearchTraining notebook, and finally, click on Start Notebook server. 
+
+![Opening Jupyter notebook](https://user-images.githubusercontent.com/1222398/33483390-e867244c-d69d-11e7-8a41-24435aa4ae0c.png)
+
+After starting the notebook server, the jupyter notebook menu will be displayed, and the window mode will change from PREVIEW MODE to EDIT MODE.
+
+![Jupyter Notebook](https://user-images.githubusercontent.com/1222398/33486040-e88cef00-d6a8-11e7-9e7a-a4d38b87e3a3.png)
+
+If you want to run the workbook, you can execute cell by cell (pressing Ctrl + ENTER), or run the whole notebook (using jupyter menu, Cell -> Run All). For more information about running cells, you can check [Running Code — Jupyter Notebook](http://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html).
+
+Alternativelly, instead of opening the notebook from the Workbench, you can open it up directly in a browser. Jupyter notebook is a python application, which is installed alongside Anaconda, and as such, you can execute it like a regular python application. In the Workbench Powershell, you can execute following command:
+
+```powershell
+jupyter notebook
+```
+
+For more information about Jupyter Notebooks, please check online documentation at [The Jupyter notebook — Jupyter Notebook](http://jupyter-notebook.readthedocs.io/en/stable/index.html).
+
+## Running an experiment job
+
+AML Workbench is able to track different code runs, storing individual runs and displaying information about the model executed. There are two ways to register an experiment job: using the Workbench UI and using AML Workbench Powershell.
+
+### AML Workbench
+
+
+### AML Workbench Powershell
+
+Usually, you want to split the task in two phases: preparing the image, and running the job. 
+
+The experiment job is executed inside a docker container, and as such, first it needs to be built. Open the Workbench Powershell terminal, and execute the following command:
+
+```powershell
+az ml experiment prepare -c docker
+```
+
+The parameter after the -c is the configuration we want to build. The project have 3 different configurations:
+
+* local: configuration for executing the experiment job using a container based on the current conda environment (GPU enabled)
+* docker: configuration for executing the experiment in a docker image based on conda_dependencies.yml, docker.compute and docker.runconfig (only CPU enabled)
+* docker-gpu: configuration for executing the experiment in a docker image based on conda_dependencies_gpu.yml, docker-gpu.compute and docker-gpu.runconfig (GPU enabled). This configuration doesn't work when the docker container is Windows based, as it needs nvidia-docker as a launcher. In these cases, you should rely on Azure Virtual Machines (DSVM / Deep Learning / NC Series)
+
+After successfully creating the docker container, the experiment job must be launched using the following command:
+
+```powershell
+az ml experiment submit -c docker visualSearchTraining.py
+```
+
