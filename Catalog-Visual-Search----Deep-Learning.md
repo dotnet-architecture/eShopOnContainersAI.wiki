@@ -23,11 +23,11 @@ After installing CUDA Toolkit, you need also to install cuDNN drivers, which is 
 
 ## Workbench
 
-First, you need to open the project as a workbench experiment. After installing AML Workbech, executed, log in using your Azure Experiments account, and then, in the main page, click on the `+` button, and then `Add Existing Folder as Project` as shown in the figure below:
+First, you need to open the project as a workbench experiment. After installing AML Workbech, log in using your Azure Experiments account, and then, in the main page, click on the `+` button, and then `Add Existing Folder as Project` as shown in the figure below:
 
 ![image](https://user-images.githubusercontent.com/1222398/33492086-60be90ce-d6bc-11e7-8e16-1847042660d3.png)
 
-Then, in the right panel, browse to the eShopOnContainersAI local repository, and select the workbench folder. You can populate rest of the fields as you please, and finish clicking on the `Create` button.
+Then, in the right panel, browse to the eShopOnContainersAI local repository, and select the [workbench](https://github.com/dotnet-architecture/eShopOnContainersAI/tree/dev/workbench) folder. You can populate rest of the fields as you please, and finish up the creation form clicking on the `Create` button.
 
 ![image](https://user-images.githubusercontent.com/1222398/33492289-e57743c4-d6bc-11e7-969a-8b4e085d5a51.png)
 
