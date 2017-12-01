@@ -23,9 +23,9 @@ After installing CUDA Toolkit, you need also to install cuDNN drivers, which is 
 
 ## Workbench
 
-First, you need to open the project as a workbench experiment. Experiments need a folder with no previous git source management. So we will copy last version of the project into a separate folder.
+First, you need to open the project as a workbench experiment. The project is located at the workbench folder, so you should open
 
-After creating the project, you need to install needed packages. If this is your first time in Workbench, chances are your conda environment has not been initialised with needed packages. In order to install packages, we need to open the Powershell console, which will give us access to the conda management tool. Open the powershell terminal via Workbench menu File -> Open PowerShell.
+After creating the project, you need to install project packages. If this is your first time in Workbench, chances are your conda environment has not been initialised with needed packages. In order to install packages, we need to open the Powershell console, which will give us access to the conda management tool. Open the powershell terminal via Workbench menu File -> Open PowerShell.
 
 In the console, just check conda environment you're using:
 ```powershell
