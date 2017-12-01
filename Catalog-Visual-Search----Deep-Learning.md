@@ -102,6 +102,7 @@ In case you want to execute in a GPU based docker, the best option is to execute
 * Linux operative system (usually Ubuntu is recommended, as in [Ubuntu-based DSVM for Linux](https://docs.microsoft.com/en-us/azure/machine-learning/machine-learning-data-science-dsvm-ubuntu-intro) )
 * HDD storage option (*not* SSD)
 * NC series is the basic option (in general, any virtual machine series with GPU capability)
+![image](https://user-images.githubusercontent.com/1222398/33500596-a9fdbe96-d6d9-11e7-8fc6-fcbb9032f67b.png)
 
 Once the virtual machine is created, you need the public IP address, user and password. Then, you should run following command:
 
