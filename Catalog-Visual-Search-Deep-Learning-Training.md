@@ -1,6 +1,6 @@
 
 ## Pre-requisites
-Deep Learning for Search Similarity have the following pre-requirements to execute:
+Deep Learning Training for Search Similarity have the following pre-requirements to execute:
 
 * Azure Machine Learning Workbench
 * NVIDIA support for deep learning development
