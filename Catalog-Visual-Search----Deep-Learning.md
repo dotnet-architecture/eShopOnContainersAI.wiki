@@ -4,16 +4,16 @@ Deep Learning for Search Similarity have the following pre-requirements to execu
 
 * Azure Machine Learning Workbench
 * NVIDIA support for deep learning development
-* Setting up Workbench project
-* Setting up Experiment Jobs
+* Workbench project
+* Experiment Jobs (optional)
 * Visual Studio Code (optional)
 
-### Step 1: Azure Machine Learning Workbench
+### Step 1: Installing Azure Machine Learning Workbench
 Deep Learning for Search similarity uses Azure Machine Learning Experiment account. It's a free service (limited to two seats), which provides experiment tracking and deployment. You also need to install AML Workbench, an application for Windows and macOS, which can hosts Azure Machine Learning experiments.
 
 Detailed instructions for creating the account and installing AML Workbench can be found at [Installation Quickstart for Azure Machine Learning services](https://docs.microsoft.com/en-us/azure/machine-learning/preview/quickstart-installation). First time you execute the application, you will be requested the Azure Machine Learning Experimentation account, then you will have the opportunity either to create or sign in using an Experimentation account.
 
-### Step 2: NVIDIA support for deep learning development
+### Step 2: Installing NVIDIA support for deep learning development
 
 Deep Learning for Search similarity uses Tensorflow as backend deep learning framework. Tensorflow might run on CPU, but you can dramatically reduce computation time if your system provides NVidia GPU (support for other graphic cards may vary). Most recent nVidia GPU's are supported by CUDA and cuDNN, but you should check the [CUDA - GPU's list](https://developer.nvidia.com/cuda-gpus)
 
