@@ -1,15 +1,19 @@
-## Azure Machine Learning Workbench
-Deep Learning for Search similarity uses Azure Machine Learning account. It's a free service (limited to two seats), which provides experiment tracking and deployment. You also need to install AML Workbench, an application for Windows and macOS, which can hosts Azure Machine Learning experiments.
 
-Detailed instructions for creating the account and installing AML Workbench can be found at [Installation Quickstart for Azure Machine Learning services](https://docs.microsoft.com/en-us/azure/machine-learning/preview/quickstart-installation).
+## Pre-requisites
+Deep Learning for Search Similarity have the following pre-requirements to execute:
 
-## Visual Studio Code
+* Azure Machine Learning Workbench
+* NVIDIA support for deep learning development
+* Setting up Workbench project
+* Setting up Experiment Jobs
+* Visual Studio Code (optional)
 
-Optionally, you can also install Visual Studio Code as a side editor with AML Workbench. Visual Studio Code is a cross-platform (Windows/macOS/Linux) IDE, open source, built-in support for JavaScript, TypeScript and Node.js, and a large ecosystem of extensions for other languages (such as C#, Python, Go). 
+### Step 1: Azure Machine Learning Workbench
+Deep Learning for Search similarity uses Azure Machine Learning Experiment account. It's a free service (limited to two seats), which provides experiment tracking and deployment. You also need to install AML Workbench, an application for Windows and macOS, which can hosts Azure Machine Learning experiments.
 
-Detailed instructions for installing Visual Studio Code can be found at [Documentation for Visual Studio Code](https://code.visualstudio.com/docs).
+Detailed instructions for creating the account and installing AML Workbench can be found at [Installation Quickstart for Azure Machine Learning services](https://docs.microsoft.com/en-us/azure/machine-learning/preview/quickstart-installation). First time you execute the application, you will be requested the Azure Machine Learning Experimentation account, then you will have the opportunity either to create or sign in using an Experimentation account.
 
-## NVidia GPU support for Tensorflow
+### Step 2: NVIDIA support for deep learning development
 
 Deep Learning for Search similarity uses Tensorflow as backend deep learning framework. Tensorflow might run on CPU, but you can dramatically reduce computation time if your system provides NVidia GPU (support for other graphic cards may vary). Most recent nVidia GPU's are supported by CUDA and cuDNN, but you should check the [CUDA - GPU's list](https://developer.nvidia.com/cuda-gpus)
 
@@ -21,9 +25,9 @@ After installing CUDA Toolkit, you need also to install cuDNN drivers, which is 
 
 ![cuDNN](https://user-images.githubusercontent.com/1222398/33475902-4be89cf8-d680-11e7-8d95-02422663c858.png)
 
-## Workbench
+### Step 3: Setting up Workbench project
 
-First, you need to open the project as a workbench experiment. After installing AML Workbech, log in using your Azure Experiments account, and then, in the main page, click on the `+` button, and then `Add Existing Folder as Project` as shown in the figure below:
+First, you need to open the project as a workbench experiment in Workbench. After installing AML Workbech, log in using your Azure Experiments account, and then, in the main page, click on the `+` button, and then `Add Existing Folder as Project` as shown in the figure below:
 
 ![image](https://user-images.githubusercontent.com/1222398/33492086-60be90ce-d6bc-11e7-8e16-1847042660d3.png)
 
@@ -31,13 +35,15 @@ Then, in the right panel, browse to the eShopOnContainersAI local repository, an
 
 ![image](https://user-images.githubusercontent.com/1222398/33492289-e57743c4-d6bc-11e7-969a-8b4e085d5a51.png)
 
-After creating the project, you need to install project packages. If this is your first time in Workbench, chances are your conda environment has not been initialised with needed packages. In order to install packages, we need to open the Powershell console, which will give us access to the conda management tool. Open the powershell terminal via Workbench menu File -> Open PowerShell.
+After creating the project, you need to install project packages. If this is your first time in Workbench, chances are your conda environment has not been initialised with needed packages. In order to install packages, we need to open the Powershell console, which will give us access to the conda management tool. Open the Workbench Powershell terminal using the menu `File` -> `Open PowerShell`.
 
-In the console, just check conda environment you're using:
+In the console, just check conda environment which is active:
 ```powershell
 conda info --envs
 ```
 You should have at least one environment, named root, and it should be the one active (there is a * next to the path)
+
+![root python environment active](https://user-images.githubusercontent.com/1222398/33549091-aa7ba060-d8e9-11e7-85ac-221fb8d162e1.png)
 
 If you installed CUDA and cuDNN, and pretend to use GPU-bound tensorflow graphs, you should install `requirements.txt` using following command:
 
@@ -45,9 +51,13 @@ If you installed CUDA and cuDNN, and pretend to use GPU-bound tensorflow graphs,
 pip install -r .\requirements.txt
 ```
 
-Sometimes there are some errors when trying to install those packages; in this case, close AML Workbench, and launch the command again.
+Sometimes there are some errors when trying to install those packages; in this case, close AML Workbench, and launch the command again. Other times, you will need to update conda itself, executing the following command:
 
-Once the packages have been updated, you should close the project in Workbench and open it up again, to make sure python environment has been loaded with all needed package dependencies. 
+```powershell
+conda update --all
+```
+
+Once the packages have been installed/updated, you should close the project in Workbench and open it up again, to make sure python environment has been loaded with recent changes. 
 
 Once loaded, you can open the Jupyter notebook, named visualSearchTraining. You should first, select the notebook from the left ribbon, then double click on the visualSearchTraining notebook, and finally, click on Start Notebook server. 
 
@@ -67,14 +77,14 @@ jupyter notebook
 
 For more information about Jupyter Notebooks, please check online documentation at [The Jupyter notebook — Jupyter Notebook](http://jupyter-notebook.readthedocs.io/en/stable/index.html).
 
-## Running an experiment job
+### Step 4: Setting up experiment jobs
 
-AML Workbench is able to track different code runs, storing individual runs and displaying information about the model executed. There are two ways to register an experiment job: using the Workbench UI and using AML Workbench Powershell.
+AML Workbench is able to track different code runs, storing individual data from each execution and displaying information about the model executed. There are two ways to register an experiment job: using the Workbench UI and using AML Workbench Powershell.
 
-### AML Workbench
+#### AML Workbench
 
 
-### AML Workbench Powershell
+#### AML Workbench Powershell
 
 Usually, you want to split the task in two phases: preparing the image, and running the job. 
 
@@ -96,7 +106,7 @@ After successfully creating the docker container, the experiment job must be lau
 az ml experiment submit -c docker visualSearchTraining.py
 ```
 
-### Executing the docker-gpu context
+#### Setting up docker-gpu context
 
 In case you want to execute in a GPU based docker, the best option is to execute it using an Azure Virtual Machine. There are several flavours of Virtual Machines available, but we recommend the [Data Science Virtual Machine for Linux (Ubuntu)](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/microsoft-ads.linux-data-science-vm-ubuntu) or the [Deep Learning Virtual Machine](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/microsoft-ads.dsvm-deep-learning). It's very important you select:
 * Linux operative system (usually Ubuntu is recommended, as in [Ubuntu-based DSVM for Linux](https://docs.microsoft.com/en-us/azure/machine-learning/machine-learning-data-science-dsvm-ubuntu-intro) )
@@ -118,3 +128,9 @@ After this, you should prepare the image, and then, launch the experiment job, u
 az ml experiment prepare -c docker-gpu
 az ml experiment submit -c docker-gpu visualSearchTraining.py
 ```
+
+### Step 5: Visual Studio Code (optional)
+
+Optionally, you can also install Visual Studio Code as a side editor with AML Workbench. Visual Studio Code is a cross-platform (Windows/macOS/Linux) IDE, open source, built-in support for JavaScript, TypeScript and Node.js, and a large ecosystem of extensions for other languages (such as C#, Python, Go). 
+
+Detailed instructions for installing Visual Studio Code can be found at [Documentation for Visual Studio Code](https://code.visualstudio.com/docs).
