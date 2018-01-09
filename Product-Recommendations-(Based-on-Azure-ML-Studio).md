@@ -3,7 +3,8 @@ and finally set up the environment variables targeting your model in Azure.
 
 ## Model management
 
-The catalog recommendation itself is an [Azure Machined Learning](https://azure.microsoft.com/en-us/services/machine-learning-studio/) service, based on the [Matchbox Recommender](https://msdn.microsoft.com/en-us/library/azure/dn905987.aspx?f=255&MSPPError=-2147217396) model. 
+The catalog recommendation itself is an [Azure Machined Learning](https://azure.microsoft.com/en-us/services/machine-learning-studio/) service, based on the [Matchbox Recommender](https://msdn.microsoft.com/en-us/library/azure/dn905987.aspx?f=255&MSPPError=-2147217396) module available in Azure ML Studio.
+The Matchbox Recommender Module in Azure ML is based on the Matchbox model originally developed by Microsoft Research. 
 
 Pre-requisites:
 
