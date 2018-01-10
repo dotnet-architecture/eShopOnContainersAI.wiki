@@ -7,7 +7,7 @@ The Matchbox Recommender Module in Azure ML is based on the Matchbox model origi
 
 Pre-requisites:
 
- * Azure login : If you don't have an account already on Azure, you can opt in for [free account](https://azure.microsoft.com/en-us/free/) and get free dollars to spent on services
+ * Azure subscription account: If you don't have an account already on Azure, you can opt in for [free account](https://azure.microsoft.com/en-us/free/) and get free dollars to spent on services
  * Machine Learning workspace: Once you have a valid Azure account, you will need to [create a Machine Learning Studio workspace](https://docs.microsoft.com/en-us/azure/machine-learning/studio/create-workspace) 
 
 After setting up your account and workspace, you will download the pre-build catalog recommender into your workspace. The model is available at [Catalog Recommendation model](https://gallery.cortanaintelligence.com/Experiment/Catalog-Recommendation-3) available at the [Cortana Gallery](https://gallery.cortanaintelligence.com/). 
