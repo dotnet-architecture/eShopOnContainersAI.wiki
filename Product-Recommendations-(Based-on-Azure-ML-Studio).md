@@ -1,5 +1,4 @@
-eShopOnContainersAI runs a recommendation model which is based on Azure Machine Learning. As a developer, you will have to set up the datasets needed for training the model, deploy a model based on a solution/template from the Cortana Gallery 
-and finally set up the environment variables targeting your model in Azure.
+eShopOnContainersAI runs a recommendation model which is based on Azure Machine Learning. As a developer, you will have to set up the datasets needed for training the model, deploy a model based on a solution/template we created for you and is available at the Cortana Gallery and finally set up the environment variables targeting your model in Azure.
 
 ## Model management
 
