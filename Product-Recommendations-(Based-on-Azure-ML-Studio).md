@@ -1,18 +1,19 @@
-eShopOnContainersAI runs a recommendation model which is based on Azure Machine Learning. As a developer, you will have to set up the datasets needed for training the model, deploy a model based on a solution/template we created for you and is available at the Cortana Gallery and finally set up the environment variables targeting your model in Azure.
+eShopOnContainersAI runs a products recommendation model which is based on **Azure Machine Learning Studio**. 
+As a developer, you will have to set up the datasets needed for training the model, deploy a model based on a solution/template we created for you and is available at the **Azure AI Gallery** and finally set up the environment variables targeting your model in Azure.
 
 ## Model management
 
-The catalog recommendation itself is an [Azure Machined Learning](https://azure.microsoft.com/en-us/services/machine-learning-studio/) service, based on the [Matchbox Recommender](https://msdn.microsoft.com/en-us/library/azure/dn905987.aspx?f=255&MSPPError=-2147217396) module available in Azure ML Studio.
+The products recommendation itself is an [Azure Machined Learning Studio](https://azure.microsoft.com/en-us/services/machine-learning-studio/) service, based on the [Matchbox Recommender](https://msdn.microsoft.com/en-us/library/azure/dn905987.aspx?f=255&MSPPError=-2147217396) module available in Azure ML Studio.
 The Matchbox Recommender Module in Azure ML is based on the Matchbox model originally developed by Microsoft Research. 
 
 Pre-requisites:
 
  * Azure subscription account: If you don't have an account already on Azure, you can opt in for [free account](https://azure.microsoft.com/en-us/free/) and get free dollars to spent on services
- * Machine Learning workspace: Once you have a valid Azure account, you will need to [create a Machine Learning Studio workspace](https://docs.microsoft.com/en-us/azure/machine-learning/studio/create-workspace) 
+ * Azure Machine Learning Studio workspace: Once you have a valid Azure account, you will need to [create a Machine Learning Studio workspace](https://docs.microsoft.com/en-us/azure/machine-learning/studio/create-workspace) 
 
-After setting up your account and workspace, you will download the pre-built catalog recommender into your workspace. The model is available at [Catalog Recommendation model](https://gallery.cortanaintelligence.com/Experiment/Catalog-Recommendation-3) available at the [Cortana Gallery](https://gallery.cortanaintelligence.com/). 
+After setting up your account and workspace, you will download the pre-built products recommender into your workspace. The model is available at [Catalog Recommendation model](https://gallery.cortanaintelligence.com/Experiment/Catalog-Recommendation-3) at the [Azure AI Gallery](https://gallery.cortanaintelligence.com/). 
 
-![Cortana Gallery - Catalog Recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/gallery-catalog-recommendation.png)
+![Azure AI Gallery - Catalog Recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/blob/dev/img/AI/gallery-catalog-recommendation.png)
 
 In the former page, you click on 'Open in Studio' button. When you are back in the Machine Learning Studio, you will be prompted to select the region / workspace you want to use.
 
