@@ -1,3 +1,7 @@
+#### News
+
+* [Roadmap](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/01.-Roadmap-for-eShopOnContainersAI-(Artificial-Intelligence-features))
+
 #### Setup
 
 * [Requirements](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/00.-Dev-machine-requirements)
