@@ -7,12 +7,12 @@
 
 #### Scenarios
 
-* **Recommendation systems** [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio)
-* **Computer Vision**: Image classification
+* **Recommendation systems** <br/> [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio)
+* **Computer Vision** <br/> Image classification
 
     * [Cognitive Services](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup)
     * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup)
     * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training)
 
-* **Natural Language Processing** [Bots](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots)
-* **Regression** [Sales Forecasting]()
+* **Natural Language Processing** <br/> [Bots](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots)
+* **Regression** <br/> [Sales Forecasting]()
