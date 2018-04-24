@@ -11,12 +11,12 @@
 
 #### Scenarios
 
-* **Recommendation systems** <br/> [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio)
+* **Recommendation systems** <br/> [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio) (ML Studio, C#)
 * **Computer Vision** <br/> Image classification
 
-    * [Cognitive Services](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup)
-    * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup)
-    * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training)
+    * [Cognitive Services](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup) (Computer Vision, C#)
+    * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup) (C#)
+    * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training) (ML Workbench, Keras, C#)
 
-* **Natural Language Processing** <br/> [Bots](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots)
-* **Regression** <br/> [Sales Forecasting](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/11.-Regression-:-Sales-Forecasting)
+* **Natural Language Processing** <br/> [Bots](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots) (Bot Framework, LUIS, C#)
+* **Regression** <br/> [Sales Forecasting](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/11.-Regression-:-Sales-Forecasting) (TLC, C#)
