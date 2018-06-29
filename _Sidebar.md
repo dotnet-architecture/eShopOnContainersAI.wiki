@@ -16,6 +16,9 @@
 
     * Cognitive Services
         * [Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup) (C#)
+        * Custom Vision
+            * [Docker](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06b.-Computer-Vision:-Scenario-1:-Cognitive-Services---Custom-Vision-Setup) (C#)
+            * [mobile apps](#) (iOS,Android,UWP)
     * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup) (C#)
     * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training) (ML Workbench, CNTK, TensorFlow, C#)
 
