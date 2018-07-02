@@ -22,5 +22,7 @@
     * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup) (C#)
     * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training) (ML Workbench, CNTK, TensorFlow, C#)
 
-* **Natural Language Processing** <br/> [Bots](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots) (Bot Framework, LUIS, C#)
+* **Natural Language Processing** <br/> Bots
+    * [Bot Framework v.3](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bots) (LUIS, C#)
+    * [Bot Framework v.4 **BETA**](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10b.-Natural-Language-Processing-:-Bot-.NET-Core-(BETA)) (LUIS, C#)
 * **Regression** <br/> [Sales Forecasting](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/11.-Regression-:-Sales-Forecasting) (ML.NET, C#)
