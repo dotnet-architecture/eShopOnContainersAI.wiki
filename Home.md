@@ -17,5 +17,8 @@ For those who prefer the CLI on a Mac, using dotnet CLI, docker CLI and VS Code 
 ## Issues
 https://github.com/dotnet-architecture/eShopOnContainersAI/issues
 
+## FAQ
+https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/FAQ
+
 ## Sending feedback and pull requests
 We'd appreciate to your feedback, improvements and ideas. You can create new issues at the issues section, do pull requests and/or send emails to eshop_feedback@service.microsoft.com
