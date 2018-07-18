@@ -1,4 +1,3 @@
-# FAQ
 
 #### Why some containers expose the port 22?
 
