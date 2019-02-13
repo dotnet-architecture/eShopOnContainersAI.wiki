@@ -13,16 +13,17 @@
 #### Scenarios
 
 * **Recommendation systems** <br/> [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio) (ML Studio, C#)
-* **Computer Vision** <br/> Image classification
+* **Computer Vision** <br /> Image classification
 
-    * [Cognitive Services - Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.1-Cognitive-Services-(Computer-Vision))
+    - [Cognitive Services - Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.1-Cognitive-Services-(Computer-Vision))
 
-        * [Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup) (C#)
-        * Custom Vision
-            * [docker](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06b.-Computer-Vision:-Scenario-1:-Cognitive-Services---Custom-Vision-Setup) (C#)
-            * [mobile apps](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06c.-Computer-Vision:-Scenario-1:-Cognitive-Services-Custom-Vision-With-Mobile-apps) (Xamarin, C#)
-    * [Pre-Trained model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Computer-Vision:-Scenario-2:-TensorFlow-Pre-Trained-Model-setup) (C#)
-    * [Custom model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Computer-Vision:-Scenario-3:-TensorFlow-Custom-Model-setup-and-training) (ML Workbench, CNTK, TensorFlow, C#)
+    - [Congnitive Services - Custom Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.2-Cognitive-Services-(Custom-Vision)) (C#)
+
+    - [Cognitive Services - Mobile applications](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.3-Cognitive-Services-(Mobile)) (Xamarin, C#)
+
+    - [TensorFlow - Pre-Trained models](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.4-TensorFlow-(Pre-Trained)) (C#)
+
+    - [TensorFlow - Custom Model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.5-TensorFlow-(Custom)) (ML Workbench, CNTK, TensorFlow, C#)
 
 * **Natural Language Processing** <br/>
 [Skype Bot](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bot-.NET-Core) (Microsoft Bot Framework, LUIS, C#)
