@@ -26,5 +26,6 @@
     - [TensorFlow - Custom Model](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.5-TensorFlow-(Custom)) (ML Workbench, CNTK, TensorFlow, C#)
 
 * **Natural Language Processing** <br/>
-[Skype Bot](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/10.-Natural-Language-Processing-:-Bot-.NET-Core) (Microsoft Bot Framework, LUIS, C#)
-* **Regression** <br/> [Sales Forecasting](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/11.-Regression-:-Sales-Forecasting) (ML.NET, C#)
+[Skype Bot](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/07.-Natural-Language-Processing-Bot-(.NET-Core)) (Microsoft Bot Framework, LUIS, C#)
+
+* **Regression** <br/> [Sales Forecasting](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/08.-Regression-Sales-Forecasting) (ML.NET, C#)
