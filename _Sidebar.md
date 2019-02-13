@@ -15,7 +15,8 @@
 * **Recommendation systems** <br/> [Product recommendation](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/05.-Setting-up-Product-Recommendations-based-on-Azure-ML-Studio) (ML Studio, C#)
 * **Computer Vision** <br/> Image classification
 
-    * Cognitive Services
+    * [Cognitive Services - Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.1-Cognitive-Services-(Computer-Vision))
+
         * [Computer Vision](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06.-Computer-Vision:-Scenario-1:-Cognitive-Services-setup) (C#)
         * Custom Vision
             * [docker](https://github.com/dotnet-architecture/eShopOnContainersAI/wiki/06b.-Computer-Vision:-Scenario-1:-Cognitive-Services---Custom-Vision-Setup) (C#)
